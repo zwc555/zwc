@@ -36,24 +36,14 @@ function WorkCard({ work }) {
           ref={videoRef}
           className="work-tile__video"
           poster={`${import.meta.env.BASE_URL}videos/posters/${work.poster}.jpg`}
+          controls
           muted
           loop
           playsInline
           preload="none"
           onClick={toggle}
         />
-        <span className="work-tile__hint">▶ 悬停播放</span>
-      </div>
-      <div className="work-tile__info">
-        <div className="work-tile__tags">
-          {work.tags.map((t) => (
-            <span className="tag" key={t}>
-              {t}
-            </span>
-          ))}
-        </div>
-        <h3 className="work-tile__title">{work.title}</h3>
-        <p className="work-tile__account">@{work.account}</p>
+        <span className="work-tile__hint">▶ 悬停播放 · 点控制条开声音</span>
       </div>
     </article>
   )
