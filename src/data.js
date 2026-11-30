@@ -7,7 +7,7 @@ export const profile = {
     '三段短视频编导经历，覆盖数码测评、汽车测评、篮球剧情三种赛道，累计制作产出 781 条视频，打造多条点赞破万视频，累计涨粉 83w。熟悉抖音、小红书等平台调性、规则与算法，擅长选题策划与脚本撰写，网感敏锐；精通 ChatGPT、DeepSeek、豆包等 AI 工具辅助产出，熟练使用 Libtv、即梦、可灵等 AIGC 影像工具。执行力强、数据敏感，善于统筹推进项目，保障内容按时交付。',
   phone: '158-3943-1965',
   email: 'zwc126163@126.com',
-  location: '中国 · 上海',
+  location: '中国 · 北京',
   age: 25,
   education: '本科 · 上海中侨职业技术大学',
   jobIntent: '编导 / 短视频运营',
@@ -24,6 +24,7 @@ export const works = [
   {
     id: 1,
     src: 'videos/work-digital-1.mp4',
+    poster: 'work-digital-1',
     title: '3C 数码测评 · 作品一',
     account: '南辰科技生活',
     tags: ['数码测评', '场景化实测'],
@@ -32,6 +33,7 @@ export const works = [
   {
     id: 2,
     src: 'videos/work-digital-2.mp4',
+    poster: 'work-digital-2',
     title: '3C 数码测评 · 作品二',
     account: '南辰科技生活',
     tags: ['数码测评', '商单内容'],
@@ -40,6 +42,7 @@ export const works = [
   {
     id: 3,
     src: 'videos/work-digital-3.mp4',
+    poster: 'work-digital-3',
     title: '3C 数码测评 · 作品三',
     account: '南辰科技生活',
     tags: ['数码测评', '口播 + Vlog'],
@@ -48,6 +51,7 @@ export const works = [
   {
     id: 4,
     src: 'videos/work-auto-1.mp4',
+    poster: 'work-auto-1',
     title: '汽车深度测评 · 作品一',
     account: '里奥新车评',
     tags: ['汽车测评', '真实试驾'],
@@ -56,6 +60,7 @@ export const works = [
   {
     id: 5,
     src: 'videos/work-auto-2.mp4',
+    poster: 'work-auto-2',
     title: '汽车深度测评 · 作品二',
     account: '里奥新车评',
     tags: ['汽车测评', '车型对比'],
@@ -64,6 +69,7 @@ export const works = [
   {
     id: 6,
     src: 'videos/work-basketball-1.mp4',
+    poster: 'work-basketball-1',
     title: '篮球剧情 · 短剧',
     account: '我真是枫哥',
     tags: ['剧情短剧', '情绪共鸣'],

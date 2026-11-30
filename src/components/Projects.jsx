@@ -10,7 +10,13 @@ function WorkCard({ work }) {
 
   const play = () => {
     const v = videoRef.current
-    if (v) v.play().catch(() => {})
+    if (v) {
+      // 首次播放时才加载视频（preload="none"）
+      if (!v.src) {
+        v.src = `${import.meta.env.BASE_URL}${work.src}`
+      }
+      v.play().catch(() => {})
+    }
   }
   const pause = () => {
     const v = videoRef.current
@@ -29,11 +35,11 @@ function WorkCard({ work }) {
         <video
           ref={videoRef}
           className="work-tile__video"
-          src={`${import.meta.env.BASE_URL}${work.src}`}
+          poster={`${import.meta.env.BASE_URL}videos/posters/${work.poster}.jpg`}
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           onClick={toggle}
         />
         <span className="work-tile__hint">▶ 悬停播放</span>

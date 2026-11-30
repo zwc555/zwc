@@ -12,7 +12,7 @@ export default function About() {
               <div className="about__avatar">
                 {/* 简历证件照 */}
                 <img
-                  src={`${import.meta.env.BASE_URL}images/resume-photo.png`}
+                  src={`${import.meta.env.BASE_URL}images/resume-photo.webp`}
                   alt={`${profile.name} 证件照`}
                 />
               </div>

@@ -101,7 +101,7 @@ export default function Hero() {
           </div>
 
           <div className="hero__meta">
-            <span className="hero__meta-item">📍 上海</span>
+            <span className="hero__meta-item">📍 北京</span>
             <span className="hero__meta-item">📞 158-3943-1965</span>
             <span className="hero__meta-item">✉ zwc126163@126.com</span>
           </div>
@@ -112,7 +112,7 @@ export default function Hero() {
           <div className="hero__char-burst" />
           <img
             className="hero__char-img"
-            src={`${import.meta.env.BASE_URL}images/hero-guy.png`}
+            src={`${import.meta.env.BASE_URL}images/hero-guy.webp`}
             alt="张文超卡通形象"
             draggable="false"
           />
