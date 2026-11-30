@@ -54,7 +54,6 @@ function WorkCard({ work }) {
         </div>
         <h3 className="work-tile__title">{work.title}</h3>
         <p className="work-tile__account">@{work.account}</p>
-        <p className="work-tile__desc">{work.desc}</p>
       </div>
     </article>
   )
