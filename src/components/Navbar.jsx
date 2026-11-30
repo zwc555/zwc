@@ -4,6 +4,7 @@ const links = [
   { href: '#home', label: '首页' },
   { href: '#about', label: '关于我' },
   { href: '#works', label: '精选作品' },
+  { href: '#experience', label: '工作经历' },
   { href: '#advantages', label: '个人优势' },
 ]
 

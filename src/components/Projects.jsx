@@ -1,10 +1,59 @@
-import { projects } from '../data.js'
+import { useRef } from 'react'
+import { works } from '../data.js'
 
 /**
- * 精选项目：大卡片 + 视频封面。
- * 将视频放入 public/videos/work-1.mp4 等路径后，
- * 卡片会自动以悬停播放的形式展示（当前为动态渐变占位封面）。
+ * 精选作品：真实视频墙（竖屏 9:16）。
+ * 鼠标悬停自动播放，移开暂停；移动端点击播放/暂停。
  */
+function WorkCard({ work }) {
+  const videoRef = useRef(null)
+
+  const play = () => {
+    const v = videoRef.current
+    if (v) v.play().catch(() => {})
+  }
+  const pause = () => {
+    const v = videoRef.current
+    if (v) v.pause()
+  }
+  const toggle = () => {
+    const v = videoRef.current
+    if (!v) return
+    if (v.paused) v.play().catch(() => {})
+    else v.pause()
+  }
+
+  return (
+    <article className="work-tile" onMouseEnter={play} onMouseLeave={pause}>
+      <div className="work-tile__screen">
+        <video
+          ref={videoRef}
+          className="work-tile__video"
+          src={`${import.meta.env.BASE_URL}${work.src}`}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          onClick={toggle}
+        />
+        <span className="work-tile__hint">▶ 悬停播放</span>
+      </div>
+      <div className="work-tile__info">
+        <div className="work-tile__tags">
+          {work.tags.map((t) => (
+            <span className="tag" key={t}>
+              {t}
+            </span>
+          ))}
+        </div>
+        <h3 className="work-tile__title">{work.title}</h3>
+        <p className="work-tile__account">@{work.account}</p>
+        <p className="work-tile__desc">{work.desc}</p>
+      </div>
+    </article>
+  )
+}
+
 export default function Projects() {
   return (
     <section id="works" className="section works">
@@ -14,40 +63,11 @@ export default function Projects() {
           <h2 className="section__title">
             精选 <em className="text-gradient">作品</em>
           </h2>
-          <p className="section__sub">每一支片子，都是一次「创意 × AI」的实验与验证</p>
+          <p className="section__sub">三个赛道 · 六支代表作，鼠标悬停即可播放</p>
         </header>
-
-        <div className="works__list">
-          {projects.map((p, i) => (
-            <article className={`work-card work-card--${p.theme}`} key={p.id}>
-              {/* 封面区 */}
-              <div className="work-card__cover">
-                <div className="work-card__cover-bg" />
-                <div className="work-card__cover-noise" />
-                <button className="work-card__play" aria-label={`播放 ${p.title}`}>
-                  <span>▶</span>
-                </button>
-                <span className="work-card__duration">{p.duration}</span>
-                <span className="work-card__index">0{i + 1}</span>
-              </div>
-
-              {/* 信息区 */}
-              <div className="work-card__body">
-                <div className="work-card__tags">
-                  {p.tags.map((t) => (
-                    <span className="tag" key={t}>
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <h3 className="work-card__title">{p.title}</h3>
-                <p className="work-card__client">{p.client}</p>
-                <p className="work-card__desc">{p.desc}</p>
-                <span className="work-card__more">
-                  查看案例详情 <i>→</i>
-                </span>
-              </div>
-            </article>
+        <div className="works__grid">
+          {works.map((w) => (
+            <WorkCard work={w} key={w.id} />
           ))}
         </div>
       </div>

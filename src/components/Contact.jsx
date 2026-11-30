@@ -16,33 +16,32 @@ export default function Contact() {
           从一次对话开始
         </h2>
         <p className="contact__sub">
-          无论是一支品牌概念片，还是一整套 AI 内容工作流，
+          无论是一个新账号从 0 到 1 起号，还是一条片子从创意到成片，
           都欢迎来聊聊你的想法。
         </p>
 
         <div className="contact__actions">
-          <a className="btn btn--gradient btn--lg" href={`mailto:${profile.email}`}>
-            ✉ 发送邮件
+          <a className="btn btn--gradient btn--lg" href={`tel:${profile.phone}`}>
+            ✆ {profile.phone}
           </a>
-          <div className="contact__wechat">
-            <span className="contact__wechat-label">微信</span>
-            <span className="contact__wechat-id">{profile.wechat}</span>
-          </div>
+          <a className="btn btn--ghost btn--lg" href={`mailto:${profile.email}`}>
+            ✉ {profile.email}
+          </a>
         </div>
 
         <div className="contact__meta">
-          <span>{profile.email}</span>
-          <span className="contact__meta-dot" />
           <span>{profile.location}</span>
           <span className="contact__meta-dot" />
-          <span>48h 内回复</span>
+          <span>求职意向：{profile.jobIntent}</span>
+          <span className="contact__meta-dot" />
+          <span>随时到岗</span>
         </div>
       </div>
 
       <footer className="footer">
         <div className="container footer__inner">
-          <span className="footer__logo">✦ PLAYER ONE</span>
-          <span className="footer__copy">© 2026 AIGC 短视频编导 · 个人作品集</span>
+          <span className="footer__logo">✦ {profile.name} · 短视频编导</span>
+          <span className="footer__copy">© 2026 张文超 · 个人作品集 · 保留所有权利</span>
         </div>
       </footer>
     </section>

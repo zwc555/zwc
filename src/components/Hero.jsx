@@ -75,22 +75,20 @@ export default function Hero() {
         <div className="hero__text">
           <p className="hero__badge">
             <span className="hero__badge-dot" />
-            PLAYER 1 · AIGC 短视频编导
+            PLAYER 1 · 短视频编导
           </p>
           <h1 className="hero__title">
             HI！我是
-            <span className="hero__name-blank" title="待填写：你的姓名">
-              你的姓名
-            </span>
+            <span className="hero__name">张文超</span>
             <br />
             用 <em className="hero__title-pop">AI</em> 打通关的
             <br />
             短视频编导
           </h1>
           <p className="hero__intro">
-            <span className="hero__intro-blank" title="待填写：一句话介绍自己">
-              一句话介绍自己……（待填写）
-            </span>
+            781 条视频 · 83w 涨粉 · 数码 / 汽车 / 剧情三大赛道
+            <br />
+            从选题到成片，一个人打通关。
           </p>
 
           <div className="hero__actions">
@@ -98,20 +96,14 @@ export default function Hero() {
               ▶ 查看作品
             </a>
             <a href="#contact" className="game-btn game-btn--lg game-btn--white">
-              开始合作
+              联系我
             </a>
           </div>
 
           <div className="hero__meta">
-            <span className="hero__meta-item hero__meta--blank" title="待填写：所在城市">
-              📍 城市
-            </span>
-            <span className="hero__meta-item hero__meta--blank" title="待填写：邮箱">
-              ✉ 邮箱
-            </span>
-            <span className="hero__meta-item hero__meta--blank" title="待填写：微信号">
-              💬 微信
-            </span>
+            <span className="hero__meta-item">📍 上海</span>
+            <span className="hero__meta-item">📞 158-3943-1965</span>
+            <span className="hero__meta-item">✉ zwc126163@126.com</span>
           </div>
         </div>
 
@@ -121,7 +113,7 @@ export default function Hero() {
           <img
             className="hero__char-img"
             src={`${import.meta.env.BASE_URL}images/hero-guy.png`}
-            alt="人物形象（占位）"
+            alt="张文超卡通形象"
             draggable="false"
           />
           <div className="platform">
